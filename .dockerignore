@@ -1,0 +1,23 @@
+# Build artifacts
+target
+
+# Git and IDE
+.git
+.gitignore
+.cursor
+*.swp
+*.swo
+
+# Local env (secrets stay on host)
+.env
+.env.*
+!.env.example
+
+# Docs and scripts (not needed in image)
+*.md
+*.sh
+*.tar.gz
+
+# Test and dev
+tests
+*.test

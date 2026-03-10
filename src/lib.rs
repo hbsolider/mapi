@@ -13,7 +13,7 @@ pub use application::{
     CreateTransactionInput, UpdateTransactionInput, TransactionResponse,
 };
 pub use infrastructure::db::{UserRepository, CategoryRepository, TransactionRepository};
-pub use infrastructure::web::routes::{api_routes, AuthState};
+pub use infrastructure::web::routes::{api_routes, root_routes, AuthState};
 pub use infrastructure::web::{ApiError, ApiErrorResponse, ApiSuccess};
 
 use diesel::sqlite::SqliteConnection;

@@ -1,4 +1,4 @@
-use mapi::{api_routes, establish_connection_and_migrate, AuthState, AuthService, UserRepository, CategoryRepository, TransactionRepository};
+use mapi::{api_routes, root_routes, establish_connection_and_migrate, AuthState, AuthService, UserRepository, CategoryRepository, TransactionRepository};
 use std::sync::{Arc, Mutex};
 
 #[rocket::main]
@@ -24,6 +24,7 @@ async fn main() -> Result<(), rocket::Error> {
     };
 
     rocket::build()
+        .mount("/", root_routes())
         .mount("/api", api_routes())
         .manage(state)
         .launch()

@@ -16,6 +16,12 @@ pub struct AuthState {
     pub transaction_repo: TransactionRepository,
 }
 
+/// Root health check for load balancers and platforms (e.g. Render).
+#[rocket::get("/")]
+pub fn health() -> &'static str {
+    "OK"
+}
+
 #[rocket::get("/openapi.yaml")]
 pub fn openapi_spec() -> (ContentType, &'static str) {
     (
@@ -198,4 +204,9 @@ pub fn api_routes() -> Vec<rocket::Route> {
         openapi_spec,
         openapi_doc,
     ]
+}
+
+/// Routes mounted at `/` (health check for deployment).
+pub fn root_routes() -> Vec<rocket::Route> {
+    rocket::routes![health]
 }

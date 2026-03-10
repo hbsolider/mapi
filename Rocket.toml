@@ -1,0 +1,12 @@
+# Rocket config (https://rocket.rs/guide/v0.5/deploying/)
+# Local defaults; override in production with ROCKET_ADDRESS and ROCKET_PORT.
+
+[default]
+address = "127.0.0.1"
+port = 8000
+
+[production]
+# Listen on all interfaces so load balancers / platforms can reach the app.
+address = "0.0.0.0"
+# Port is overridden by platform (e.g. Render sets PORT); set ROCKET_PORT=$PORT in the environment.
+port = 8080
